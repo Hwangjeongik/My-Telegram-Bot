@@ -1,3 +1,28 @@
+from flask import Flask
+import threading
+import os
+
+# --- 가짜 웹 서버 (Render 포트 인식용) ---
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "Bot is running!"
+
+def run():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host='0.0.0.0', port=port)
+
+def keep_alive():
+    t = threading.Thread(target=run)
+    t.start()
+
+keep_alive()
+# ----------------------------------------
+
+# (이 아래부터 원래 사령관님의 봇 코드가 이어지면 됩니다)
+# import telebot ... 
+# bot = telebot.TeleBot(...)
 import telebot
 import schedule
 import time
